@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오늘의 발표자 뽑기</title>
+  <style>
+    body {
+      font-family: "Malgun Gothic", sans-serif;
+      background: #f0f4ff;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+    .card {
+      background: white;
+      width: 100%;
+      max-width: 420px;
+      padding: 28px;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    h1 { color: #3355cc; font-size: 24px; }
+    textarea {
+      width: 100%;
+      height: 120px;
+      font-size: 16px;
+      padding: 10px;
+      box-sizing: border-box;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+    button {
+      margin-top: 14px;
+      padding: 12px 28px;
+      font-size: 18px;
+      color: white;
+      background: #3355cc;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover { background: #2244aa; }
+    #result {
+      margin-top: 24px;
+      font-size: 40px;
+      font-weight: bold;
+      color: #ff5577;
+      min-height: 50px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎤 오늘의 발표자 뽑기</h1>
+    <p>이름을 쉼표(,)로 구분해서 입력하세요</p>
+    <textarea id="names">김민준, 이서연, 박도윤, 최하은, 정시우</textarea>
+    <br>
+    <button onclick="pick()">뽑기!</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function pick() {
+      // 1. 입력한 글자를 쉼표로 나눠 이름 목록 만들기
+      const text = document.getElementById("names").value;
+      const names = text.split(",")
+                        .map(name => name.trim())
+                        .filter(name => name !== "");
+
+      if (names.length === 0) {
+        alert("이름을 입력해 주세요!");
+        return;
+      }
+
+      // 2. 룰렛처럼 이름이 빠르게 바뀌다가 멈추기
+      const result = document.getElementById("result");
+      let count = 0;
+      const timer = setInterval(() => {
+        const random = Math.floor(Math.random() * names.length);
+        result.textContent = names[random];
+        count++;
+        if (count >= 20) {
+          clearInterval(timer);
+          result.textContent = "🎉 " + names[random] + " 🎉";
+        }
+      }, 80);
+    }
+  </script>
+</body>
+</html>
